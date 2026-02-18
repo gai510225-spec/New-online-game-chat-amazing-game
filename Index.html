@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3-in-1 Fun Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #f0f8ff; padding: 20px; }
+        .game-card { background: white; border-radius: 15px; padding: 20px; margin: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        button { background-color: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        input { padding: 10px; border-radius: 5px; border: 1px solid #ccc; width: 60%; margin-bottom: 10px; }
+        #result { margin-top: 15px; font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+
+    <h1>🎮 گیم زون 🎮</h1>
+
+    <div class="game-card">
+        <h3>1. نمبر پہچانیں (1-10)</h3>
+        <input type="number" id="userGuess" placeholder="نمبر لکھیں...">
+        <br>
+        <button onclick="playGuess()">چیک کریں</button>
+        <p id="guessResult"></p>
+    </div>
+
+    <div class="game-card">
+        <h3>2. چیٹ بوٹ سے بات کریں</h3>
+        <input type="text" id="chatInput" placeholder="سلام لکھیں...">
+        <br>
+        <button onclick="playChat()">بھیجیں</button>
+        <p id="chatResult"></p>
+    </div>
+
+    <script>
+        function playGuess() {
+            let lucky = Math.floor(Math.random() * 10) + 1;
+            let user = document.getElementById('userGuess').value;
+            let res = document.getElementById('guessResult');
+            if(user == lucky) { res.innerText = "🎉 مبارک ہو! صحیح نمبر " + lucky + " ہی تھا۔"; }
+            else { res.innerText = "❌ غلط! صحیح نمبر " + lucky + " تھا۔"; }
+        }
+
+        function playChat() {
+            let msg = document.getElementById('chatInput').value.toLowerCase();
+            let res = document.getElementById('chatResult');
+            if(msg.includes("salam") || msg.includes("hello")) { res.innerText = "بوٹ: وعلیکم السلام! کیسے ہیں آپ؟"; }
+            else if(msg.includes("naam")) { res.innerText = "بوٹ: میرا نام گیم بوٹ ہے۔"; }
+            else { res.innerText = "بوٹ: واہ! یہ تو بہت اچھی بات ہے۔"; }
+        }
+    </script>
+</body>
+</html>
